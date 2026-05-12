@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>星隅小馆 —— 平行世界治愈系盲盒</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- 加载页 -->
+  <div id="loader" class="loader">
+    <div class="loader-star">&#127756;</div>
+    <div class="loader-text">正在打开平行世界…</div>
+    <div class="loader-progress"><div class="loader-bar"></div></div>
+  </div>
+
+  <!-- 自动演示进度条 -->
+  <div id="demo-bar" class="demo-bar hidden">
+    <span>&#127916; 自动演示中：</span>
+    <span id="demo-step">准备</span>
+  </div>
+
+  <!-- 粒子背景容器 -->
+  <div id="tsparticles" class="particles-container"></div>
+
+  <!-- ===== 页面0：注册页（默认启动页） ===== -->
+  <div id="page-register" class="page active">
+    <div class="page-inner">
+      <div class="brand animate__animated animate__fadeInDown">
+        <h1 class="title">星隅小馆</h1>
+        <p class="subtitle">遇见平行世界的另一个你</p>
+      </div>
+
+      <div class="register-form animate__animated animate__fadeInUp animate__delay-1s">
+        <div class="input-group">
+          <label>你的昵称</label>
+          <input type="text" id="reg-name" placeholder="请输入你的名字（选填）" maxlength="12">
+        </div>
+
+        <div class="input-group">
+          <label>性别</label>
+          <div class="gender-selector" id="gender-selector">
+            <button class="gender-btn" data-gender="男">&#128102; 男生</button>
+            <button class="gender-btn" data-gender="女">&#1039; 女生</button>
+            <button class="gender-btn" data-gender="保密">&#127752; 保密</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>年龄 <span id="reg-age-display">19</span> 岁</label>
+          <input type="range" id="reg-age" min="17" max="26" value="19">
+          <div class="age-tags">
+            <span>17</span><span>26</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>你目前处于哪个阶段？</label>
+          <div class="stage-selector" id="stage-selector">
+            <button class="stage-btn" data-stage="大一/大二">
+              <span class="stage-icon">&#127890;</span>
+              <span class="stage-label">大一 / 大二</span>
+              <span class="stage-desc">刚进校园，正在探索</span>
+            </button>
+            <button class="stage-btn" data-stage="大三/大四">
+              <span class="stage-icon">&#128218;</span>
+              <span class="stage-label">大三 / 大四</span>
+              <span class="stage-desc">面临选择，寻找方向</span>
+            </button>
+            <button class="stage-btn" data-stage="研一/研二">
+              <span class="stage-icon">&#128300;</span>
+              <span class="stage-label">研一 / 研二</span>
+              <span class="stage-desc">深耕学术，探索深度</span>
+            </button>
+            <button class="stage-btn" data-stage="毕业一年内">
+              <span class="stage-icon">&#127793;</span>
+              <span class="stage-label">毕业一年内</span>
+              <span class="stage-desc">初入社会，正在过渡</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="btn-register" class="btn-primary animate__animated animate__pulse animate__infinite animate__slow">
+          &#10024; 开启我的星隅盲盒
+        </button>
+
+        <p id="judge-register" class="judge-text hidden">你好，评审老师。欢迎来到「星隅小馆」——一个用AI辅助设计的治愈系心理盲盒应用，面向17-26岁大学生群体。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 页面1：欢迎页（注册后显示） ===== -->
+  <div id="page-welcome" class="page">
+    <div class="page-inner">
+      <div class="brand">
+        <h1 id="main-title" class="title">星隅小馆</h1>
+        <p class="subtitle">遇见平行世界的另一个你</p>
+        <div class="title-hint">连续点击标题5次开启演示</div>
+      </div>
+
+      <div class="welcome-card">
+        <div class="user-info-display">
+          <div class="user-avatar" id="user-avatar">&#127890;</div>
+          <div class="user-details">
+            <h3 id="welcome-name">旅行者</h3>
+            <p id="welcome-meta">19岁 · 大一/大二</p>
+          </div>
+        </div>
+        <button id="btn-edit-info" class="btn-ghost btn-small">修改信息</button>
+      </div>
+
+      <div class="welcome-form">
+        <div class="input-group">
+          <label>此刻心情（可选，会影响你的专属内容）</label>
+          <div class="mood-selector" id="mood-selector">
+            <button class="mood-btn" data-mood="开心">&#128522; 开心</button>
+            <button class="mood-btn" data-mood="疲惫">&#128553; 疲惫</button>
+            <button class="mood-btn" data-mood="迷茫">&#127787;&#65039; 迷茫</button>
+            <button class="mood-btn" data-mood="焦虑">&#128552; 焦虑</button>
+            <button class="mood-btn" data-mood="生气">&#128544; 生气</button>
+          </div>
+        </div>
+
+        <div class="stage-preview" id="stage-preview">
+          <div class="preview-label">为你准备的内容</div>
+          <div class="preview-tags" id="preview-tags"></div>
+        </div>
+
+        <button id="btn-start" class="btn-primary">
+          &#127924; 开始抽卡
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 页面2：抽卡页 ===== -->
+  <div id="page-draw" class="page">
+    <div class="page-inner">
+      <div class="draw-header">
+        <h2>选择你的人生切片</h2>
+        <p class="draw-hint">点击卡片翻转，或换一批新的</p>
+      </div>
+
+      <div id="flipbook-container" class="flipbook-wrapper">
+        <div id="flipbook" class="flipbook"></div>
+      </div>
+
+      <div id="cards-fallback" class="cards-container">
+        <div class="card-wrap">
+          <div class="card" id="card-0">
+            <div class="card-face card-front">
+              <div class="card-pattern">&#127756;</div>
+              <div class="card-label">切片 &#8544;</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="card-back-content" id="card-content-0"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-wrap">
+          <div class="card" id="card-1">
+            <div class="card-face card-front">
+              <div class="card-pattern">&#127776;</div>
+              <div class="card-label">切片 &#8545;</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="card-back-content" id="card-content-1"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-wrap">
+          <div class="card" id="card-2">
+            <div class="card-face card-front">
+              <div class="card-pattern">&#127769;</div>
+              <div class="card-label">切片 &#8546;</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="card-back-content" id="card-content-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="draw-actions">
+        <button id="btn-shake" class="btn-secondary">&#128250; 换一批</button>
+        <button id="btn-goto-result" class="btn-primary hidden">查看结果 &#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 页面3：结果页 ===== -->
+  <div id="page-result" class="page">
+    <div class="page-inner">
+      <div id="result-poster" class="result-poster">
+        <div class="poster-header">
+          <div class="poster-badge">人生切片</div>
+          <h3 id="result-title">你抽到了</h3>
+        </div>
+        <div class="poster-body">
+          <div class="result-stage-tag" id="result-stage-tag"></div>
+          <div class="result-category-tag" id="result-category-tag"></div>
+          <div class="result-life" id="result-life"></div>
+          <div class="result-job" id="result-job"></div>
+          <div class="result-action-box">
+            <div class="action-label">&#128161; 温柔挑战</div>
+            <div class="result-action" id="result-action"></div>
+          </div>
+        </div>
+        <div class="poster-footer">
+          <div class="poster-date" id="poster-date"></div>
+          <div class="poster-user" id="poster-user"></div>
+        </div>
+      </div>
+
+      <div class="result-tools">
+        <button id="btn-favorite" class="btn-icon">&#129293; 收藏</button>
+        <button id="btn-save-poster" class="btn-icon">&#128190; 保存海报</button>
+        <button id="btn-share" class="btn-icon">&#128229; 分享</button>
+      </div>
+
+      <div class="message-section">
+        <h4>&#128221; 寄给平行世界的一句话</h4>
+        <textarea id="input-message" placeholder="写下你想对平行世界的自己说的话…" maxlength="100"></textarea>
+        <button id="btn-throw-bottle" class="btn-secondary">&#127866; 投入漂流瓶</button>
+      </div>
+
+      <div class="bottle-wall">
+        <h4>&#127754; 漂流瓶寄语墙</h4>
+        <div id="bottle-list" class="bottle-list"></div>
+        <button id="btn-fish-bottle" class="btn-ghost">&#127907; 捞一个陌生人的瓶子</button>
+      </div>
+
+      <button id="btn-restart" class="btn-primary">再抽一次</button>
+    </div>
+  </div>
+
+  <!-- ===== 页面4：我的页面 ===== -->
+  <div id="page-mine" class="page">
+    <div class="page-inner">
+      <div class="profile-header">
+        <div class="avatar" id="profile-avatar">&#127890;</div>
+        <h3 id="profile-name">旅行者</h3>
+        <p id="profile-meta">19岁 · 大一/大二</p>
+        <p id="profile-stats">已抽取 <b id="stat-count">0</b> 次切片</p>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="favorites">&#11088; 收藏</button>
+        <button class="tab-btn" data-tab="history">&#128220; 历史</button>
+        <button class="tab-btn" data-tab="achievements">&#127942; 成就</button>
+      </div>
+
+      <div class="tab-content active" id="tab-favorites">
+        <div id="fav-list" class="fav-list"></div>
+        <p class="empty-tip" id="fav-empty">你还没有收藏的人生，快去抽卡遇见吧。</p>
+      </div>
+
+      <div class="tab-content" id="tab-history">
+        <div id="history-list" class="history-list"></div>
+        <p class="empty-tip" id="history-empty">还没有开启过平行人生，快去开启第一次相遇吧。</p>
+      </div>
+
+      <div class="tab-content" id="tab-achievements">
+        <div class="milestones" id="milestone-list"></div>
+        <div class="mood-chart-section">
+          <h4>&#128200; 近7次心情曲线</h4>
+          <canvas id="mood-canvas" width="340" height="160"></canvas>
+          <p class="chart-empty" id="chart-empty">还没有足够的数据…</p>
+        </div>
+      </div>
+
+      <button id="btn-clear-all" class="btn-danger">&#128465;&#65039; 清空所有数据</button>
+      <button id="btn-back-welcome" class="btn-ghost">&#8592; 返回首页</button>
+    </div>
+  </div>
+
+  <!-- ===== AI 聊天小助手 ===== -->
+  <div id="chat-fab" class="chat-fab">&#127795;</div>
+  <div id="chat-window" class="chat-window hidden">
+    <div class="chat-header">
+      <span class="chat-title">&#127795; 星隅树洞 · 平行世界陪伴者</span>
+      <button id="chat-close" class="chat-close">&#215;</button>
+    </div>
+    <div id="chat-messages" class="chat-messages"></div>
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="说点什么…" maxlength="200">
+      <button id="chat-send">发送</button>
+    </div>
+  </div>
+
+  <!-- ===== 底部导航 ===== -->
+  <nav id="bottom-nav" class="bottom-nav hidden">
+    <button class="nav-btn" data-target="welcome">
+      <span class="nav-icon">&#127968;</span>
+      <span class="nav-label">首页</span>
+    </button>
+    <button class="nav-btn" data-target="draw">
+      <span class="nav-icon">&#127924;</span>
+      <span class="nav-label">抽卡</span>
+    </button>
+    <button class="nav-btn" data-target="result">
+      <span class="nav-icon">&#10024;</span>
+      <span class="nav-label">结果</span>
+    </button>
+    <button class="nav-btn" data-target="mine">
+      <span class="nav-icon">&#128100;</span>
+      <span class="nav-label">我的</span>
+    </button>
+  </nav>
+
+  <!-- PWA 安装提示 -->
+  <div id="install-prompt" class="install-prompt hidden">
+    <span>&#128242; 添加到桌面，随时打开平行世界</span>
+    <button id="btn-install">添加</button>
+    <button id="btn-install-close">&#215;</button>
+  </div>
+
+  <!-- 数据文件引入（必须按此顺序） -->
+  <script src="lives.js"></script>
+  <script src="jobs.js"></script>
+  <script src="actions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
